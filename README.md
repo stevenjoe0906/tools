@@ -29,6 +29,33 @@ pnpm preview
 
 Deploy the generated `dist/` directory on any static host, including an IPFS gateway. The app uses relative asset URLs and hash-based routes, so no server-side routing or API is required.
 
+## Docker deployment
+
+With Docker Engine and Docker Compose installed, run:
+
+```bash
+docker compose up -d --build
+```
+
+Open `http://localhost:3004` (or your server's IP address). The multi-stage image builds the app with Node.js/pnpm and serves only the generated static files with Nginx. No data directory or backend service is necessary.
+
+The default host port is 3004, bound to IPv4 interfaces. Set `TOOLS_PORT` to change the port, or set `TOOLS_BIND_ADDRESS=127.0.0.1` to bind only locally behind a reverse proxy:
+
+```bash
+TOOLS_BIND_ADDRESS=127.0.0.1 TOOLS_PORT=3004 docker compose up -d --build
+```
+
+To publish on IPv6, set `TOOLS_BIND_ADDRESS=[::]` where Docker and the host support IPv6. If both IPv4 and IPv6 bindings are needed explicitly, add the second port mapping in the Compose configuration according to your Docker network setup. For an internet-facing deployment, configure HTTPS in your reverse proxy.
+
+To redeploy after updating the repository:
+
+```bash
+git pull
+docker compose up -d --build
+```
+
+Stop the service with `docker compose down`.
+
 ## Tests
 
 ```bash
