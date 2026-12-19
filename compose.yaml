@@ -1,0 +1,12 @@
+services:
+  tools:
+    build: .
+    ports:
+      - "${TOOLS_BIND_ADDRESS:-0.0.0.0}:${TOOLS_PORT:-3004}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
